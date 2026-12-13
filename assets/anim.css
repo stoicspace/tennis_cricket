@@ -131,7 +131,7 @@ body.menu-open #menu nav a{animation:rise .5s var(--aease) both;animation-delay:
 #menu .mcta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--acc);color:var(--night);font:600 15px var(--f-body,system-ui);text-transform:uppercase;letter-spacing:.04em;justify-self:start}
 body:not(.v1) #menu .mcta{color:#fff}
 
-/* ---------------- v1 menu extras (Tennis Cricket Association) ---------------- */
+/* ---------------- v1 menu extras (Indian Tennis Cricket Federation) ---------------- */
 body.v1 #menu .mtop{min-height:76px}
 body.v1 #menu .mlogo{display:flex;align-items:center;gap:12px;text-transform:none;letter-spacing:0}
 body.v1 #menu .mtcm{width:42px;height:42px;border-radius:50%;background:var(--turf,#1F57C3);border:1.5px solid #fff;display:grid;place-items:center;font:800 15px/1 var(--fdisp);flex:none}
