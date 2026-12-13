@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/anim.css">
+<style>body{margin:0;background:#fff}#rep{font:12px/1.5 monospace;white-space:pre-wrap;padding:10px;color:#000}</style>
+</head>
+<body>
+<div id="rep">running...</div>
+<script>
+var out=['=== about.html width-chain @host390 (innerWidth='+window.innerWidth+') ==='];
+function get(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x.responseText;}
+var html=get('about.html');
+var doc=new DOMParser().parseFromString(html,'text/html');
+var styles=doc.querySelectorAll('head style');
+for(var s=0;s<styles.length;s++){var st=document.createElement('style');st.textContent=styles[s].textContent;document.head.appendChild(st);}
+var host=document.createElement('div');
+host.style.width='390px';host.style.overflow='hidden';
+host.innerHTML=doc.body.innerHTML;
+document.body.appendChild(host);
+var junk=host.querySelectorAll('#loader,#wipe,#menu');
+for(var j=0;j<junk.length;j++){junk[j].parentNode.removeChild(junk[j]);}
+
+function chain(sel,label){
+  var el=host.querySelector(sel);
+  if(!el){out.push(label+': NOT FOUND');return;}
+  var parts=[],p=el;
+  while(p&&p!==host){
+    var c=getComputedStyle(p),r=p.getBoundingClientRect();
+    var extra='';
+    if(c.display.indexOf('grid')>=0)extra=' cols=['+c.gridTemplateColumns+']';
+    if(c.display.indexOf('flex')>=0)extra=' dir='+c.flexDirection+' align='+c.alignItems;
+    parts.push(p.tagName.toLowerCase()+(p.className?'.'+String(p.className).split(' ')[0]:'')+' W'+Math.round(r.width)+extra);
+    p=p.parentElement;
+  }
+  out.push('\n'+label+' ('+sel+') fs='+getComputedStyle(el).fontSize+' W'+Math.round(el.getBoundingClientRect().width));
+  out.push('   '+parts.join('\n   '));
+}
+chain('.sh h2.l','GOVERNANCE H2');
+chain('h1.xxl','HERO H1');
+chain('.hero .lead','HERO LEAD');
+chain('.sh','SH container');
+out.push('\nmatchMedia 760='+matchMedia('(max-width:760px)').matches+' 860='+matchMedia('(max-width:860px)').matches);
+out.push('host.scrollWidth='+host.scrollWidth);
+document.getElementById('rep').textContent=out.join('\n');
+document.title='DIAG-DONE';
+</script>
+</body></html>

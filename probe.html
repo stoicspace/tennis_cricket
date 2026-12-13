@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#fff;font:13px/1.45 monospace;white-space:pre-wrap}iframe{display:none}</style></head>
+<body>
+<pre id="out">pending...</pre>
+<script>
+var pages=['index','about','teams','media'];
+var results=[];
+var i=0;
+function next(){
+  if(i>=pages.length){
+    document.getElementById('out').textContent='===RESULT===\n'+results.join('\n\n');
+    document.title='DONE';
+    return;
+  }
+  var p=pages[i++];
+  var f=document.createElement('iframe');
+  f.style.width='390px';f.style.height='900px';
+  f.src='/v1/'+p+'.html';
+  f.onload=function(){
+    setTimeout(function(){
+      try{
+        var d=f.contentDocument;
+        var w=d.documentElement.scrollWidth;
+        var bad=[];
+        var els=d.querySelectorAll('body *');
+        for(var k=0;k<els.length;k++){
+          var el=els[k];
+          var r=el.getBoundingClientRect();
+          if(r.right>392 && r.width>0 && r.height>0){
+            var cs=f.contentWindow.getComputedStyle(el);
+            if(cs.position==='fixed')continue;
+            bad.push('  '+el.tagName.toLowerCase()+'.'+String(el.className||'').slice(0,50)+' right='+Math.round(r.right)+' w='+Math.round(r.width));
+          }
+        }
+        results.push(p+': scrollWidth='+w+' overflowers='+bad.length+'\n'+bad.slice(0,30).join('\n'));
+      }catch(e){results.push(p+': ERROR '+e.message);}
+      document.body.removeChild(f);
+      next();
+    },1500);
+  };
+  document.body.appendChild(f);
+}
+next();
+</script>
+</body></html>

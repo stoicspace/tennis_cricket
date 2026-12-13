@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/anim.css">
+<style>body{margin:0;background:#fff}#rep{font:12px/1.5 monospace;white-space:pre-wrap;padding:10px;color:#000}</style>
+</head>
+<body>
+<div id="rep">running...</div>
+<script>
+var pages=['index','about','teams','media'];
+var out=['=== 390px TRUE overflow (clipped ancestors skipped) ==='];
+function get(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x.responseText;}
+var injected=[];
+for(var pi=0;pi<pages.length;pi++){
+  var name=pages[pi];
+  var html=get(name+'.html');
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  var styles=doc.querySelectorAll('head style');
+  for(var s=0;s<styles.length;s++){
+    var st=document.createElement('style');
+    st.textContent=styles[s].textContent;
+    document.head.appendChild(st);
+    injected.push(st);
+  }
+  var host=document.createElement('div');
+  host.style.width='390px';
+  host.style.overflow='hidden';
+  host.innerHTML=doc.body.innerHTML;
+  document.body.appendChild(host);
+  var junk=host.querySelectorAll('#loader,#wipe,#menu');
+  for(var j=0;j<junk.length;j++){junk[j].parentNode.removeChild(junk[j]);}
+  var w=host.scrollWidth;
+  var bad=[];
+  var els=host.querySelectorAll('*');
+  for(var k=0;k<els.length;k++){
+    var el=els[k];
+    var r=el.getBoundingClientRect();
+    if(r.right<=391||r.width<=0||r.height<=0)continue;
+    var cs=getComputedStyle(el);
+    if(cs.position==='fixed')continue;
+    // skip if any ancestor clips overflow
+    var clipped=false, p=el.parentElement;
+    while(p&&p!==host){
+      var pcs=getComputedStyle(p);
+      if(pcs.overflowX!=='visible'||pcs.overflowY!=='visible'){clipped=true;break;}
+      p=p.parentElement;
+    }
+    if(clipped)continue;
+    var cls=String(el.className||'').replace(/\s+/g,'.').slice(0,40);
+    bad.push({right:Math.round(r.right),
+      s:el.tagName.toLowerCase()+(cls?'.'+cls:'')+' L'+Math.round(r.left)+' W'+Math.round(r.width)+' R'+Math.round(r.right)+' fs='+cs.fontSize+' tt='+cs.textTransform.slice(0,4)+' | '+(el.textContent||'').trim().replace(/\s+/g,' ').slice(0,40)});
+  }
+  bad.sort(function(a,b){return b.right-a.right;});
+  out.push('\n## '+name+'  scrollWidth='+w+'  TRUE overflowers='+bad.length);
+  for(var q=0;q<Math.min(bad.length,16);q++){out.push('  '+bad[q].s);}
+  // cleanup for next page
+  document.body.removeChild(host);
+  for(var z=0;z<injected.length;z++){document.head.removeChild(injected[z]);}
+  injected=[];
+}
+document.getElementById('rep').textContent=out.join('\n');
+document.title='PROBE-DONE';
+</script>
+</body></html>

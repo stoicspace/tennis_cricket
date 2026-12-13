@@ -182,3 +182,9 @@ a{color:inherit;text-decoration:none}
 @media(max-width:1100px){.mh .top,.feat,.dsplit,.three{grid-template-columns:1fr;gap:32px}.gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gal .ph:first-child{grid-row:auto;grid-column:span 2}.gal .ph{aspect-ratio:4/3;height:auto}}
 @media(max-width:700px){.sbar{flex-wrap:wrap;padding:8px}.sbar .btn{width:100%}.gal{grid-template-columns:1fr}.gal .ph:first-child{grid-column:auto}}
 .hero.mh{min-height:0}
+
+/* v1: filled image slots + avatar lists */
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.d-shape>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit}
+.prow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.prow img{width:26px;height:26px;border-radius:50%;background:#fff;flex:none}
