@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams &amp; Competitions — Tennis Cricket Association</title><meta name="description" content="State squads, championships, the T10 League, state camps and the player pathway — Tennis Cricket Association.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css"><link rel="stylesheet" href="../assets/site.css"><script>document.documentElement.className+=' js';try{if(sessionStorage.getItem('hmNav')){sessionStorage.removeItem('hmNav');document.documentElement.classList.add('navwipe')}else if(sessionStorage.getItem('hmSeen')){document.documentElement.classList.add('skipboot')}else{sessionStorage.setItem('hmSeen','1')}}catch(e){}</script><link rel="stylesheet" href="../assets/anim.css">
+<style>
+/* teams (v1) — page-scoped */
+.qnav{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gutter);position:relative;z-index:2}
+.qnav a{position:relative;background:rgba(6,20,51,.72);border:1px solid rgba(255,255,255,.35);padding:44px 20px 22px;min-height:96px;display:flex;align-items:flex-end;font:800 20px/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;transition:background var(--d-hover),transform var(--d-hover)}
+.qnav a:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+.qnav a .qn{position:absolute;top:14px;left:20px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--saffron)}
+.qnav a>svg{position:absolute;right:18px;bottom:24px;width:16px}
+.qnav a.go{background:var(--saffron);border-color:var(--saffron);color:var(--night)}
+.qnav a.go .qn{color:var(--night)}
+.hero.tc{min-height:0}.hero.tc .wrap{padding-top:88px;padding-bottom:56px}
+.hero.tc .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:end;position:relative;z-index:2}
+.hero.tc .xxl{font-size:clamp(56px,8vw,116px)}
+.hero.tc p.lead{max-width:420px;margin:0 0 4px;font-size:17px}
+/* native selects (design shows dropdowns) */
+.sel{display:flex;flex-direction:column;gap:8px}
+.sel span.mono{color:var(--ink-60)}
+.sel select{appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:#fff url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23061433' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding:13px 42px 13px 14px;font:600 15px var(--f-body);color:var(--ink);cursor:pointer;border-radius:0;min-width:240px}
+.sel select:focus-visible{outline:2px solid var(--line-blue);outline-offset:2px}
+.sqsel{display:flex;justify-content:flex-end;margin-bottom:22px}
+/* squad */
+.squad{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:start;margin-top:56px}
+.scard{background:var(--night);color:#fff;padding:0 0 26px}
+.scard .ph{aspect-ratio:4/3}
+.scard .body{padding:24px 26px 0}
+.scard h3{font:900 clamp(34px,3vw,46px)/.95 var(--f-display);text-transform:uppercase;margin:14px 0 20px}
+.scard .fr{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.3);font-size:14px;align-items:center}
+.scard .fr .mono{font-size:10px;color:#8A9AC4}
+.scard .btn{margin:22px 26px 0}
+/* roster */
+.roster{border-top:2px solid var(--ink)}
+.roster .rh,.roster .rr{display:grid;grid-template-columns:56px 1fr 190px 190px;gap:16px;align-items:center}
+.roster .rh{padding:12px 8px;color:var(--ink-40);border-bottom:1px solid var(--rule)}
+.roster .rr{padding:14px 8px;border-bottom:1px solid var(--rule);font-size:15px}
+.roster .rr .no{font:500 13px var(--f-mono);color:var(--ink-40)}
+.roster .rr b{font-weight:600;color:var(--ink-40)}
+.roster .rr .m{color:var(--ink-40);font:500 13px var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.roster .note{padding:16px 8px;color:var(--ink-40)}
+/* events */
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.ev{background:#fff;border:1px solid var(--rule);padding:24px;display:flex;flex-direction:column;min-height:250px;transition:transform var(--d-hover),box-shadow var(--d-hover)}
+.ev:hover{transform:translateY(-4px);box-shadow:0 14px 28px -14px rgba(6,20,51,.4)}
+.ev .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.ev .top svg{width:18px;color:var(--ink-40)}
+.ev h3{font:600 22px/1.25 var(--f-body);margin-bottom:10px}
+.ev .when{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-60)}
+.ev .link{margin-top:auto;padding-top:18px}
+.ev.hide{display:none}
+/* match banner */
+.match{display:grid;grid-template-columns:1.1fr 1fr;background:var(--night);color:#fff;margin-top:var(--gutter)}
+.match .vid{position:relative;min-height:300px;background:linear-gradient(135deg,#1F57C3,#0A2463)}
+.match .vid .ph{position:absolute;inset:0}
+.match .body{padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.match h3{font:900 clamp(34px,3.4vw,52px)/.95 var(--f-display);text-transform:uppercase}
+.match p{color:#C4CBE0}
+/* league */
+.pl{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
+.pl h2{font:900 clamp(44px,5.4vw,76px)/.9 var(--f-display);text-transform:uppercase}
+.pl p{color:#C4CBE0;max-width:460px;margin-top:24px}
+.notify{display:flex;margin-top:28px;max-width:440px}
+.notify input{flex:1;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.06);color:#fff;padding:0 18px;height:52px;font:15px var(--f-body);outline:none}
+.notify input::placeholder{color:#8A9AC4}
+.notify .btn{height:52px}
+.plist{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.28);padding:8px 26px 20px}
+.plist .hd{display:grid;grid-template-columns:1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.35);color:var(--saffron)}
+.plist .r{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px}
+.plist .r:last-child{border:0}
+.plist .r .mono{font-size:10px;color:#8A9AC4}
+.plist .r b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.chips span{border:1px solid var(--saffron);color:#fff;padding:6px 12px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+/* camps */
+.train{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.train .ph{aspect-ratio:4/3.4}
+.train h2{font:800 clamp(34px,3.6vw,54px)/.95 var(--f-display);text-transform:uppercase}
+.train p{color:var(--ink-60);margin:22px 0 28px}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);margin-bottom:26px}
+.dirs div{border-top:2px solid var(--ink);padding-top:14px;position:relative}
+.dirs b{display:block;font:600 22px var(--f-body);margin-top:6px}
+.dirs .tag{position:absolute;top:14px;right:0}
+.ptags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter)}
+.role{background:var(--chalk);padding:28px 26px 30px;display:flex;flex-direction:column;gap:14px;min-height:260px;transition:transform var(--d-hover)}
+.role:hover{transform:translateY(-4px)}
+.role .num{font:500 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--saffron)}
+.role h3{font:800 26px/1 var(--f-display);text-transform:uppercase}
+.role p{color:var(--ink-60);font-size:15px}
+.role .link{margin-top:auto}
+/* questions + form */
+.qa{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:start}
+.qa h2{font:800 clamp(34px,4vw,56px)/.95 var(--f-display);text-transform:uppercase;margin-bottom:32px}
+.form{background:var(--chalk);padding:36px 34px 34px}
+.form h3{font:800 30px/1 var(--f-display);text-transform:uppercase}
+.form .sub{color:var(--ink-60);font-size:14px;margin:12px 0 22px}
+.roles-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.roles-pick button{all:unset;cursor:pointer;border:1px solid var(--rule);background:#fff;padding:8px 18px;font:500 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-60)}
+.roles-pick button.on{background:var(--saffron);border-color:var(--saffron);color:var(--night)}
+.roles-pick button:focus-visible{outline:2px solid var(--line-blue);outline-offset:2px}
+.field{margin-bottom:16px}
+.field label{display:block;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-60);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--rule);background:#fff;padding:13px 14px;font:15px var(--f-body);color:var(--ink);outline:none;border-radius:var(--radius)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--line-blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-60);margin:18px 0 22px}
+.consent input{margin-top:3px;width:16px;height:16px;flex:none}
+.form .btn{width:100%;justify-content:space-between}
+.thanks{display:none;background:var(--night);color:#fff;padding:40px 34px}
+.thanks h3{font:800 30px/1 var(--f-display);text-transform:uppercase;margin-bottom:12px}
+.thanks p{color:#C4CBE0}
+@media(max-width:1100px){.qnav,.ev-grid,.roles{grid-template-columns:repeat(2,1fr)}.squad,.match,.pl,.train,.qa,.hero.tc .grid{grid-template-columns:1fr;gap:40px}.roster .rh,.roster .rr{grid-template-columns:44px 1fr 130px}.roster .rh span:last-child,.roster .rr .m:last-child{display:none}}
+@media(max-width:700px){.qnav,.ev-grid,.roles,.dirs,.two{grid-template-columns:1fr}.squad .ph{aspect-ratio:16/10}.match .vid{min-height:220px}.sel select{min-width:0;width:100%}.sqsel{justify-content:stretch}}
+</style></head><body class="v1 t2"><div id="loader" aria-hidden="true"><svg viewBox="0 0 520 250"><path class="g" pathLength="1" stroke="#fff" d="M0 240H520"/><path pathLength="1" stroke="#fff" d="M68.75 240A170 170 0 0 1 238.75 70H281.25A170 170 0 0 1 451.25 240"/><path class="a" pathLength="1" stroke="#FF6B1A" d="M10.65 240A228.1 228.1 0 0 1 238.75 11.9H281.25A228.1 228.1 0 0 1 509.35 240"/></svg><div id="pct">000<em>%</em></div><p class="ll">Loading the maidan</p><p class="mr">टेनिस क्रिकेट असोसिएशन</p></div><div id="wipe" aria-hidden="true"><span>Tennis Cricket<br>Association</span></div>
+<div class="topbar mono"><div class="wrap"><span class="l">State association for tennis-ball cricket &nbsp;·&nbsp; All 36 districts</span><span class="r"><a href="#">Notices</a><a href="#">State Championship 2027</a><i class="sep"></i><span class="lang"><b>EN</b> <span style="font-family:var(--f-mr);text-transform:none">मराठी</span></span><i class="sep"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h2V4h-2.5C11 4 10 5.5 10 7.5V10H8v3h2v7h3v-7h2.5l.5-3h-3V8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></span></div></div>
+<header class="hdr"><div class="wrap"><a class="brand" href="/v1/"><span class="mark">TC</span><span><b>Tennis Cricket Association</b><small>टेनिस क्रिकेट असोसिएशन</small></span></a>
+<nav class="nav" aria-label="Primary"><a class="i" href="about.html">About</a><a class="i" href="teams.html" aria-current=page>Teams &amp; Competitions</a><a class="i" href="media.html">Media &amp; Notices</a><a class="i" href="#">Contact</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg><a class="btn btn-primary" href="#">Register as player<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></nav>
+<button class="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<main>
+<section class="hero tc"><i class="guide" style="left:36%"></i><i class="guide" style="left:61%"></i>
+<div class="d-arc"></div>
+<div class="wrap"><div class="grid"><div><div class="eyebrow mono">Teams &amp; Competitions</div><h1 class="xxl">Play for<br>Maharashtra.</h1></div>
+<div><p class="lead">State teams, the State Championship, the T10 League and state camps — everything you need to get on the field, or follow the people who already are.</p></div></div>
+<nav class="qnav" aria-label="On this page" style="margin-top:56px"><a href="#squads"><i class="qn">01</i>State teams<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="#competitions"><i class="qn">02</i>Championships<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="#league"><i class="qn">03</i>T10 League<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="#training"><i class="qn">04</i>State camps<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="go" href="#getstarted"><i class="qn">05</i>Get started<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></nav></div></section>
+
+<section class="sec" id="squads"><div class="wrap"><div class="eyebrow mono">01 — State teams</div>
+<div class="sh" style="margin-bottom:0"><h2 class="l">Four squads. One shirt.</h2></div>
+<div class="squad"><article class="scard"><span class="ph"><span class="cap mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-f="photo">Senior men · team photo</span></span></span>
+<div class="body"><span class="mono" style="color:var(--saffron)" data-f="label">Senior men</span><h3 data-f="name">Senior Men</h3>
+<div class="fr"><span class="mono">Captain</span><b data-f="captain">To be announced</b></div>
+<div class="fr"><span class="mono">Competition</span><b data-f="comp">All-India Tennis Ball T10 Championship</b></div>
+<div class="fr"><span class="mono">Squad</span><b data-f="squad">Awaiting list</b></div>
+<div class="fr"><span class="mono">Coach</span><b data-f="coach">To be announced</b></div></div>
+<a class="btn btn-ghost" href="#" style="margin-top:22px">Download squad list<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a></article>
+<div><div class="sqsel"><label class="sel"><span class="mono">Squad</span><select id="squadSel" aria-label="Choose squad"><option value="senior-men">Senior Men</option><option value="senior-women">Senior Women</option><option value="u19-boys">U-19 Boys</option><option value="u19-girls">U-19 Girls</option></select></label></div>
+<div class="roster" id="roster"><div class="rh mono"><span>No.</span><span>Player</span><span>Role</span><span>District</span></div></div>
+<p class="mono note">Rows fill from the squad list in the CMS — names in grey are layout placeholders.</p></div></div>
+</div></section>
+
+<section class="sec bg-chalk" id="competitions"><div class="wrap"><div class="eyebrow mono">02 — Championships</div>
+<div class="sh"><h2 class="l">The season at a glance.</h2>
+<label class="sel"><span class="mono">Filter</span><select id="evSel" aria-label="Filter competitions"><option value="all">All</option><option value="national">National</option><option value="state">State</option></select></label></div>
+<div class="ev-grid" id="evGrid">
+<article class="ev" data-cat="national"><div class="top"><span class="tag tag-s">Next event</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div><h3>All-India Tennis Ball T10 Championship — Senior</h3><span class="when">Dates &amp; venue to be announced</span><a class="link ev-l" href="#">Remind me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="ev" data-cat="national"><div class="top"><span class="tag tag-m">Upcoming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div><h3>All-India Tennis Ball T10 Championship — U-19</h3><span class="when">Dates &amp; venue to be announced</span><a class="link ev-l" href="#">Remind me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="ev" data-cat="state"><div class="top"><span class="tag tag-m">Upcoming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div><h3>State Championship 2027 — inter-district T10</h3><span class="when">Entries open · dates to be announced</span><a class="link ev-l" href="#">Remind me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="ev" data-cat="state"><div class="top"><span class="tag tag-o">Completed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></div><h3>Women’s State Cup 2026</h3><span class="when">Sample · 2026</span><a class="link ev-l" href="#">Read recap<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="ev" data-cat="national"><div class="top"><span class="tag tag-o">Completed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></div><h3>All-India Tennis Ball T10 — Senior Men &amp; Women</h3><span class="when">Nagpur · May 2025 · Maharashtra won both</span><a class="link ev-l" href="#">Watch highlights<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></article>
+<article class="ev" data-cat="state"><div class="top"><span class="tag tag-o">Completed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></div><h3>State Championship 2026 — final</h3><span class="when">Sample · 2026</span><a class="link ev-l" href="#">Watch highlights<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></article>
+</div>
+<div class="match"><div class="vid"><span class="ph"><i class="play"></i><span class="cap mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Video · highlights</span></span></div>
+<div class="body"><span class="mono" style="color:var(--saffron)">Match centre</span><h3>Maharashtra v Tamil Nadu</h3><p>Senior Women · All-India T10 final · Nagpur 2025</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a class="btn btn-primary" href="#">Watch on YouTube<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><span class="tag tag-od">Video · highlights</span></div></div></div>
+</div></section>
+
+<section class="sec bg-night" id="league"><div class="wrap"><div class="eyebrow mono">03 — T10 League</div>
+<div class="pl"><div><h2>Tennis Cricket Association T10 League</h2><p>A franchise league to give the state’s best tennis-ball cricketers more high-pressure matches — with a player auction, floodlit games and live streams.</p>
+<form class="notify" onsubmit="return false"><input type="email" placeholder="Your email address" aria-label="Your email address"><button class="btn btn-primary" type="submit">Get notified<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></form>
+<div class="mono" style="color:#8A9AC4;margin-top:16px">Season dates, teams and player registration will be announced here first.</div></div>
+<div><div class="plist"><div class="hd mono"><span>League at a glance</span></div>
+<div class="r"><span class="mono">Format</span><b>T10 · franchise teams</b></div>
+<div class="r"><span class="mono">Players</span><b>Auction from state registrations</b></div>
+<div class="r"><span class="mono">Matches</span><b>Floodlit evening fixtures</b></div>
+<div class="r"><span class="mono">Season</span><b>To be announced</b></div>
+<div class="r"><span class="mono">League chair</span><b>To be announced</b></div>
+<div class="r"><span class="mono">Streaming</span><b>Live on YouTube</b></div></div>
+<div class="mono" style="color:var(--saffron);margin-top:40px">Partner slots</div>
+<div class="chips"><span>Title partner</span><span>Streaming partner</span><span>Ball partner</span><span>Kit partner</span><span>Ground partner</span></div></div></div>
+</div></section>
+
+<section class="sec bg-chalk" id="training"><div class="wrap"><div class="eyebrow mono">04 — State camps</div>
+<div class="train"><span class="ph"><span class="cap mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Training session · state camp</span></span>
+<div><h2>State camps &amp; coaching</h2><p>Selected players train together before every national championship — fitness, tennis-ball batting and bowling skills, and match simulation under qualified coaches.</p>
+<div class="dirs"><div><span class="mono" style="color:var(--ink-60)">Head coach</span><b>To be announced</b><span class="tag tag-s">Senior teams</span></div><div><span class="mono" style="color:var(--ink-60)">Women’s coach</span><b>To be announced</b><span class="tag tag-s">Women &amp; U-19</span></div></div>
+<div class="mono" style="color:var(--ink-60);margin-bottom:10px">Camp staff</div>
+<div class="ptags"><span class="tag tag-o">Fitness trainer</span><span class="tag tag-o">Physio</span><span class="tag tag-o">Video analyst</span><span class="tag tag-o">Team manager</span><span class="tag tag-o">Scorer</span></div>
+<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><a class="btn btn-primary" href="#">Apply for trials<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="link" href="#">Camp venues<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+</div></section>
+
+<section class="sec" id="getstarted"><div class="wrap"><div class="eyebrow mono">05 — Get started</div><div class="sh"><h2 class="l">Find your role on the ground.</h2></div>
+<div class="roles"><article class="role"><span class="num">01</span><h3>Player</h3><p>Register your interest, then play your district’s trials for state teams and camps.</p><a class="link" href="#">Register as player<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="role"><span class="num">02</span><h3>Coach</h3><p>Join coaching workshops and the state coaching panel — and help build the pathway.</p><a class="link" href="#">Coaching pathway<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="role"><span class="num">03</span><h3>Umpire &amp; scorer</h3><p>Officiate and score district and state matches, and get certified by the association.</p><a class="link" href="#">Umpires &amp; scorers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="role"><span class="num">04</span><h3>District unit</h3><p>Affiliation, team entries and representation for Maharashtra’s district units.</p><a class="link" href="#">For district units<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article></div>
+</div></section>
+
+<section class="sec bg-chalk"><div class="wrap qa"><div><h2>Questions, answered</h2>
+<div class="acc"><div class="it"><button data-acc aria-expanded="true"><span>How do I register as a player?</span><span class=mono>01</span><span class="pm">×</span></button><div class="pn"><p>Register your interest with the form, then connect with your district unit. District units run trials and recommend players for state teams and camps.</p></div></div>
+<div class="it"><button data-acc aria-expanded="false"><span>Do I need leather-ball experience?</span><span class=mono>02</span><span class="pm">+</span></button><div class="pn" hidden><p>None at all. Tennis-ball cricket is where most players start — district trials welcome first-timers.</p></div></div>
+<div class="it"><button data-acc aria-expanded="false"><span>What kit do I need?</span><span class=mono>03</span><span class="pm">+</span></button><div class="pn" hidden><p>A bat, shoes and comfortable clothes. Pads, gloves and helmets are optional at most events.</p></div></div>
+<div class="it"><button data-acc aria-expanded="false"><span>Who do I contact about selection or eligibility?</span><span class=mono>04</span><span class="pm">+</span></button><div class="pn" hidden><p>Your district unit in the first instance, or the selection committee via the association office.</p></div></div></div></div>
+<div><div class="form" id="regForm"><h3>Register your interest</h3><p class="sub">Takes about a minute. Your district unit will be in touch.</p>
+<div class="roles-pick" id="rolePick"><span class="mono" style="width:100%;color:var(--ink-60)">I am a</span><button class="on" type="button">Player</button><button type="button">Parent</button><button type="button">Coach</button><button type="button">Umpire</button></div>
+<form onsubmit="return false" id="theForm"><div class="field"><label for="rn">Full name</label><input id="rn" required placeholder="e.g. Aarav Patil"></div>
+<div class="two"><div class="field"><label for="ra">Age group</label><select id="ra" required><option value="">Select</option><option>Under 15</option><option>Under 19</option><option>Senior</option></select></div><div class="field"><label for="rd">District</label><select id="rd" required><option value="">Select</option><option>Pune</option><option>Mumbai City</option><option>Mumbai Suburban</option><option>Thane</option><option>Nagpur</option><option>Nashik</option><option>Chhatrapati Sambhajinagar</option><option>Kolhapur</option><option>Solapur</option><option>Other</option></select></div></div>
+<div class="field"><label for="rp">Phone or email</label><input id="rp" required placeholder="Where should we reach you?"></div>
+<label class="consent"><input type="checkbox" required> I agree to be contacted by Tennis Cricket Association and my district unit.</label>
+<button class="btn btn-primary" type="submit">Submit registration<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></form></div>
+<div class="thanks" id="thanks"><h3>You’re on the list.</h3><p>Your district unit will be in touch about selection, camps and programmes.</p></div></div>
+</div></section>
+</main>
+<footer class="ftr" id="contact"><div class="wrap"><div class="cols"><div><a class="brand" href="/v1/"><span class="mark">TC</span><span><b>Tennis Cricket Association</b><small>टेनिस क्रिकेट असोसिएशन</small></span></a><p style="margin:28px 0;max-width:360px;color:#B7C2DE">The state association for tennis-ball cricket in Maharashtra — from the gully to the national stage.</p><span class="tag tag-od">Tennis &amp; taped-ball cricket</span><br><span class="tag tag-od" style="margin-top:8px">All 36 districts</span></div>
+<div><div class="mono h">Office</div><span class="sm mono" style="margin-top:0">State office</span><p>Address to be added</p><span class="sm mono">Office hours</span><p>Monday to Saturday, 10 am – 6 pm</p></div>
+<nav><div class="mono h">Explore</div><a href="/v1/">Home</a><a href="about.html">About</a><a href="teams.html">Teams &amp; Competitions</a><a href="media.html">Media &amp; Notices</a><a href="#">State Championship 2027</a><a href="#">Constitution &amp; rules</a></nav>
+<div><div class="mono h">Talk to us</div><p>✉ Email to be added</p><p style="margin-top:12px">☎ Phone to be added</p><div class="soc"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg></a><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h2V4h-2.5C11 4 10 5.5 10 7.5V10H8v3h2v7h3v-7h2.5l.5-3h-3V8z"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></a><a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></a></div></div></div>
+<div class="wm" aria-hidden="true">Tennis Cricket Association</div><div class="bot mono"><span>© 2026 Tennis Cricket Association. All rights reserved.</span><span>Privacy policy &nbsp;·&nbsp; Terms of use &nbsp;·&nbsp; Prototype — names, photos, logo &amp; some figures are sample content</span><span style="font-family:var(--f-mr);text-transform:none;font-size:16px;color:#fff">खेळ महाराष्ट्राचा</span></div></div></footer>
+<script src="../assets/anim.js" defer></script><script src="../assets/app.js"></script>
+<script>
+(()=>{const S={
+"senior-men":{label:"Senior men",name:"Senior Men",captain:"To be announced",comp:"All-India Tennis Ball T10 Championship",squad:"Awaiting list",coach:"To be announced",photo:"Senior men · team photo"},
+"senior-women":{label:"Senior women",name:"Senior Women",captain:"To be announced",comp:"All-India Tennis Ball T10 Championship",squad:"Awaiting list",coach:"To be announced",photo:"Senior women · team photo"},
+"u19-boys":{label:"U-19 boys",name:"U-19 Boys",captain:"To be announced",comp:"All-India Tennis Ball T10 Championship — U-19",squad:"Awaiting list",coach:"To be announced",photo:"U-19 boys · team photo"},
+"u19-girls":{label:"U-19 girls",name:"U-19 Girls",captain:"To be announced",comp:"All-India Tennis Ball T10 Championship — U-19",squad:"Awaiting list",coach:"To be announced",photo:"U-19 girls · team photo"}};
+const card=document.querySelector(".scard"),roster=document.getElementById("roster");
+function draw(k){const d=S[k];card.querySelector('[data-f=label]').textContent=d.label;card.querySelector('[data-f=name]').textContent=d.name;card.querySelector('[data-f=captain]').textContent=d.captain;card.querySelector('[data-f=comp]').textContent=d.comp;card.querySelector('[data-f=squad]').textContent=d.squad;card.querySelector('[data-f=coach]').textContent=d.coach;card.querySelector('[data-f=photo]').textContent=d.photo;
+const rows=Array.from({length:9},()=>["Player name","Role","District"]);
+roster.innerHTML='<div class="rh mono"><span>No.</span><span>Player</span><span>Role</span><span>District</span></div>'+rows.map((r,i)=>'<div class="rr" style="--d:'+(i*40)+'ms"><span class="no">'+String(i+1).padStart(2,"0")+'</span><span><b>'+r[0]+'</b></span><span class="m">'+r[1]+'</span><span class="m">'+r[2]+'</span></div>').join('');}
+const sq=document.getElementById('squadSel');sq.addEventListener('change',()=>draw(sq.value));
+draw("senior-men");
+document.getElementById('evSel').addEventListener('change',e=>{const v=e.target.value;document.querySelectorAll('#evGrid .ev').forEach(c=>c.classList.toggle('hide',v!=='all'&&c.dataset.cat!==v))});
+document.querySelectorAll('#rolePick button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#rolePick button').forEach(x=>x.classList.toggle('on',x===b))}));
+document.getElementById('theForm').addEventListener('submit',()=>{document.getElementById('regForm').style.display='none';document.getElementById('thanks').style.display='block'});
+})();
+</script>
+</body></html>

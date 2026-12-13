@@ -1,0 +1,15 @@
+/* Lines of Play — tokens (from Foundations board) */
+:root{
+  --night:#061433;--turf:#0A2463;--polygrass:#1F57C3;--line-blue:#3B78F0;--mist:#DCE6FA;
+  --saffron:#FF6B1A;--saffron-tint:#FFE6D6;
+  --chalk:#F6F3EC;--chalk-2:#ECE7DC;--rule:#D9D2C3;--ink:#0C1324;--ink-60:#4A5368;--ink-40:#8A91A3;--white:#fff;
+  --f-display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --f-body:"Instrument Sans",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --f-mr:"Tiro Devanagari Marathi",serif;
+  --frame:1440px;--margin:80px;--gutter:24px;--section:128px;--radius:2px;
+  --d-hover:150ms;--d-ui:300ms;--d-page:450ms;--d-reveal:700ms;
+  --ease-out:cubic-bezier(.2,.7,.2,1);--ease-io:cubic-bezier(.65,0,.35,1);
+}
+@media(max-width:1100px){:root{--margin:40px;--section:96px}}
+@media(max-width:700px){:root{--margin:20px;--section:64px;--gutter:16px}}

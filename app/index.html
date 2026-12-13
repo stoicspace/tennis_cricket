@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Get the app — Hockey Association</title><meta name="description" content="Install the Hockey Association app on Google Play or the App Store — fixtures, squads, notices and your district unit in your pocket.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/tokens.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+/* /app — install page (scoped) */
+.app-hero{background:var(--turf);color:#fff;position:relative;overflow:hidden}
+.app-hero .wrap{padding:88px var(--margin) 72px;position:relative;z-index:2}
+.app-hero .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
+.app-hero .xxl{font-size:clamp(52px,7.4vw,104px)}
+.app-hero .lead{max-width:480px;margin:24px 0 8px;color:#DCE6FA;font-size:19px}
+.stores{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:14px;background:var(--night);border:1px solid rgba(255,255,255,.55);color:#fff;padding:12px 22px;min-width:216px;transition:transform var(--d-hover),background var(--d-hover),border-color var(--d-hover)}
+.store:hover{transform:translateY(-3px);background:#0B1E4A;border-color:#fff}
+.store svg{width:28px;height:28px;flex:none}
+.store .txt{display:flex;flex-direction:column;line-height:1.15}
+.store .txt small{font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#8A9AC4}
+.store .txt b{font:600 19px var(--f-body)}
+.store:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+.phone{background:var(--night);border:2px solid #fff;padding:22px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.phone .screen{background:linear-gradient(160deg,#1F57C3,#0A2463);aspect-ratio:9/15.5;padding:22px 18px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.phone .screen::after{content:"";position:absolute;right:-30%;top:12%;bottom:12%;width:60%;border:2px solid rgba(255,255,255,.3);border-radius:999px 0 0 999px}
+.phone .bar{height:10px;background:rgba(255,255,255,.35);width:70%}
+.phone .bar.s{width:45%}
+.phone .tile{background:rgba(6,20,51,.75);border:1px solid rgba(255,255,255,.35);padding:12px 14px;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#DCE6FA;display:flex;justify-content:space-between;gap:8px}
+.phone .tile.on{background:var(--saffron);color:var(--night);border-color:var(--saffron)}
+.phone .tagline{position:absolute;left:18px;bottom:18px;z-index:2;background:rgba(6,20,51,.85);color:#fff;padding:6px 12px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin-top:64px}
+.feat .f{background:#fff;border:1px solid var(--rule);padding:26px 24px;min-height:190px;display:flex;flex-direction:column;gap:12px}
+.feat .f .mono{color:var(--saffron)}
+.feat .f h3{font:800 24px/1 var(--f-display);text-transform:uppercase}
+.feat .f p{color:var(--ink-60);font-size:14px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:56px;counter-reset:s}
+.how .h{border-top:2px solid var(--ink);padding-top:18px}
+.how .h .mono{color:var(--saffron)}
+.how .h h3{font:600 20px/1.25 var(--f-body);margin:10px 0 8px}
+.how .h p{color:var(--ink-60);font-size:15px}
+.cta2{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center;background:var(--chalk);padding:64px 56px}
+.cta2 h2{font:800 clamp(36px,4.4vw,60px)/.92 var(--f-display);text-transform:uppercase}
+.cta2 p{color:var(--ink-60);margin-top:18px;max-width:440px}
+.qr{background:#fff;border:1px solid var(--rule);padding:22px;display:flex;gap:20px;align-items:center}
+.qr .code{width:120px;height:120px;flex:none;background:
+ repeating-linear-gradient(0deg,var(--ink) 0 8px,transparent 8px 16px),
+ repeating-linear-gradient(90deg,var(--ink) 0 8px,#fff 8px 16px);border:6px solid #fff;outline:1px solid var(--rule)}
+.qr .mono{color:var(--ink-60);line-height:1.7}
+.appnote{background:var(--night);color:#8A9AC4;padding:22px 0;font-size:13px}
+.appnote .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.appnote a{color:#DCE6FA;border-bottom:1px solid rgba(255,255,255,.4)}
+@media(max-width:1100px){.app-hero .grid,.cta2{grid-template-columns:1fr;gap:44px}.feat{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.phone{max-width:360px}}
+@media(max-width:700px){.feat{grid-template-columns:1fr}.stores{flex-direction:column}.store{width:100%}.cta2{padding:40px 24px}}
+</style></head><body>
+<header class="hdr"><div class="wrap"><a class="brand" href="/"><span class="mark">HM</span><span><b>Hockey Association</b><small>हॉकी महाराष्ट्र</small></span></a>
+<nav class="nav" aria-label="Primary"><a class="i" href="/v1/">Website v1</a><a class="i" href="/v2/">Website v2</a><a class="i" href="/v1/teams.html">Teams &amp; Competitions</a><a class="i" href="/v1/media.html">Media &amp; Notices</a></nav>
+<button class="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" width="22"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+
+<main>
+<section class="app-hero"><i class="guide" style="left:36%"></i><div class="d-arc"></div>
+<div class="wrap"><div class="grid"><div><div class="mr">हॉकी महाराष्ट्र</div><h1 class="xxl">Take the pitch<br>with you.</h1>
+<p class="lead">Fixtures, state squads, election notices and your district unit — the official Hockey Association app, free on Android and iOS.</p>
+<div class="stores" id="stores">
+<a class="store" href="#" rel="noopener" aria-label="Get it on Google Play">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2.8v18.4c0 .6.6 1 1.1.7l13.6-9.2c.5-.3.5-1.1 0-1.4L5.1 2.1C4.6 1.8 4 2.2 4 2.8z" fill="#fff"/><path d="M4 2.8v18.4c0 .6.6 1 1.1.7l13.6-9.2" stroke="#FF6B1A" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></svg>
+<span class="txt"><small>Get it on</small><b>Google Play</b></span></a>
+<a class="store" href="#" rel="noopener" aria-label="Download on the App Store">
+<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 1.5c0 1.1-.5 2.2-1.2 3-.8.9-2.1 1.5-3.2 1.4-.1-1.1.4-2.3 1.2-3 .8-.9 2.1-1.5 3.2-1.4zM20.5 17c-.6 1.3-.8 1.8-1.5 3-1 1.6-2.4 3.5-4.1 3.5-1.6 0-2-1-4-1s-2.5 1-4.1 1c-1.7 0-3-1.8-4-3.3C.1 16.1-.3 10.7 2.4 8c1.2-1.2 3-1.9 4.6-1.9 1.6 0 2.7 1 4 1 1.3 0 2.1-1 4-1 1.5 0 3 .8 4.1 2.1-3.6 2-3 7.1.4 8.8z"/></svg>
+<span class="txt"><small>Download on the</small><b>App Store</b></span></a>
+</div>
+<p class="mono" style="color:#8A9AC4;margin-top:26px">Free · Android 8+ · iOS 15+ · English &amp; मराठी</p></div>
+<div class="phone" aria-hidden="true"><div class="screen"><div class="bar"></div><div class="bar s"></div>
+<div class="tile on"><span>Next game</span><span>20 Mar 2026</span></div>
+<div class="tile"><span>Senior Women</span><span>Squad</span></div>
+<div class="tile"><span>Elections 2026–30</span><span>Notice</span></div>
+<div class="tile"><span>Pune district unit</span><span>Contact</span></div>
+<div class="tile"><span>Premier League</span><span>Notify</span></div>
+<span class="tagline mono">App preview · placeholder</span></div></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap"><div class="eyebrow mono">01 — In the app</div><div class="sh"><h2 class="l">Everything, one tap away.</h2></div>
+<div class="feat"><div class="f"><span class="mono">01</span><h3>Fixtures &amp; results</h3><p>National championships, state Championships and district fixtures — with dates as soon as they’re announced.</p></div>
+<div class="f"><span class="mono">02</span><h3>Squads &amp; selection</h3><p>State squad sheets, captains and call-ups for all four squads, published before each tournament.</p></div>
+<div class="f"><span class="mono">03</span><h3>Notices &amp; forms</h3><p>Every election notice, rule and form from Hockey Association — with download links.</p></div>
+<div class="f"><span class="mono">04</span><h3>Your district unit</h3><p>President, secretary and contact details for your district, plus a direct line to your unit.</p></div></div>
+</div></section>
+
+<section class="sec bg-chalk"><div class="wrap"><div class="eyebrow mono">02 — Install</div><div class="sh"><h2 class="l">Three steps to get set up.</h2></div>
+<div class="how"><div class="h"><span class="mono">Step 01</span><h3>Choose your store</h3><p>Tap Google Play or the App Store above — the button opens the listing in a new tab.</p></div>
+<div class="h"><span class="mono">Step 02</span><h3>Install &amp; open</h3><p>The app is free and light. Sign in with your email or continue as a follower.</p></div>
+<div class="h"><span class="mono">Step 03</span><h3>Pick your district</h3><p>Choose your district unit and the squads you follow — we’ll only notify you about those.</p></div></div>
+
+<div class="cta2" style="margin-top:72px"><div><h2>Get the Hockey Association app.</h2><p>Install it from Google Play or the App Store. Scanning the code with your phone camera takes you straight to the right listing.</p>
+<div class="stores"><a class="store" href="#" rel="noopener" aria-label="Get it on Google Play" style="background:var(--ink);border-color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2.8v18.4c0 .6.6 1 1.1.7l13.6-9.2c.5-.3.5-1.1 0-1.4L5.1 2.1C4.6 1.8 4 2.2 4 2.8z" fill="#fff"/><path d="M4 2.8v18.4c0 .6.6 1 1.1.7l13.6-9.2" stroke="#FF6B1A" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></svg><span class="txt"><small>Get it on</small><b>Google Play</b></span></a>
+<a class="store" href="#" rel="noopener" aria-label="Download on the App Store" style="background:var(--ink);border-color:var(--ink)"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 1.5c0 1.1-.5 2.2-1.2 3-.8.9-2.1 1.5-3.2 1.4-.1-1.1.4-2.3 1.2-3 .8-.9 2.1-1.5 3.2-1.4zM20.5 17c-.6 1.3-.8 1.8-1.5 3-1 1.6-2.4 3.5-4.1 3.5-1.6 0-2-1-4-1s-2.5 1-4.1 1c-1.7 0-3-1.8-4-3.3C.1 16.1-.3 10.7 2.4 8c1.2-1.2 3-1.9 4.6-1.9 1.6 0 2.7 1 4 1 1.3 0 2.1-1 4-1 1.5 0 3 .8 4.1 2.1-3.6 2-3 7.1.4 8.8z"/></svg><span class="txt"><small>Download on the</small><b>App Store</b></span></a></div></div>
+<div class="qr"><div class="code" aria-hidden="true"></div><div class="mono">Scan to install<br>Point your camera at the code<br>Android &amp; iOS auto-detected</div></div></div>
+</div></section>
+
+<div class="appnote"><div class="wrap"><span>Hockey Association app · placeholder store links — replace <code>href="#"</code> with the live Play Store / App Store URLs.</span><span><a href="/v1/">Back to v1</a> &nbsp;·&nbsp; <a href="/v2/">Back to v2</a></span></div></div>
+</main>
+
+<footer class="ftr" id="contact"><div class="wrap"><div class="cols"><div><a class="brand" href="/"><span class="mark">HM</span><span><b>Hockey Association</b><small>हॉकी महाराष्ट्र</small></span></a><p style="margin:28px 0;max-width:360px;color:#B7C2DE">The recognised body to manage, control and administer the game of hockey in Association — from school grounds to the India jersey.</p><span class="tag tag-od">Permanent member unit · Hockey India</span><br><span class="tag tag-od" style="margin-top:8px">Affiliated · Association Olympic Association</span></div>
+<div><div class="mono h">Offices</div><span class="sm mono" style="margin-top:0">Work office</span><p>Major Dhyanchand Polygrass Hockey Stadium, Nehru Nagar, Pimpri-Chinchwad, Association 411018</p><span class="sm mono">Correspondence</span><p>Isher Society, Aundh Road, Pune 411020</p><span class="sm mono">Registered office</span><p>Chirayu, Brahmin Ali, Near Ram Mandir, Alibag, Dist. Raigad</p></div>
+<nav><div class="mono h">Explore</div><a href="/v1/">Home v1</a><a href="/v2/">Home v2</a><a href="/v1/teams.html">Teams &amp; Competitions</a><a href="/v1/media.html">Media &amp; Notices</a><a href="#">Elections 2026–30</a><a href="#">Bye-laws &amp; rules</a></nav>
+<div><div class="mono h">Talk to us</div><p>✉ hockeyAssociation@hockeyindia.org</p><p style="margin-top:12px">☎ +91 98228 36161</p><div class="soc"><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg></a><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M14 8h2V4h-2.5C11 4 10 5.5 10 7.5V10H8v3h2v7h3v-7h2.5l.5-3h-3V8z"/></svg></a><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></a><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M4 4l16 16M20 4 4 20"/></svg></a></div></div></div>
+<div class="wm" aria-hidden="true">Hockey Association</div><div class="bot mono"><span>© 2026 Hockey Association. All rights reserved.</span><span>Privacy policy &nbsp;·&nbsp; Terms of use &nbsp;·&nbsp; Sitemap</span><span style="font-family:var(--f-mr);text-transform:none;font-size:16px;color:#fff">खेळ महाराष्ट्राचा</span></div></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

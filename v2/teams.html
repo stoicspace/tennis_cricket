@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams &amp; Competitions — Hockey Maharashtra</title><meta name="description" content="State squads, championships, the Premier League and the training centre — Hockey Maharashtra.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Fraunces:wght@500&family=Hind:wght@700&family=Kalam&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/tactics.css"><script>document.documentElement.className+=' js';try{if(sessionStorage.getItem('hmNav')){sessionStorage.removeItem('hmNav');document.documentElement.classList.add('navwipe')}else if(sessionStorage.getItem('hmSeen')){document.documentElement.classList.add('skipboot')}else{sessionStorage.setItem('hmSeen','1')}}catch(e){}</script><link rel="stylesheet" href="../assets/anim.css">
+<style>
+/* teams (v2) — page-scoped */
+.hnav{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;position:relative;z-index:2}
+.hnav a{border:2px solid #fff;border-radius:99px;padding:10px 20px;font:700 13px var(--f-ui);text-transform:uppercase;letter-spacing:.04em}
+.hnav a:hover{background:#fff;color:var(--dark)}
+.hnav a.y{background:var(--yellow);border-color:var(--yellow);color:var(--dark)}
+.hnav a.y:hover{filter:brightness(.95);background:var(--yellow)}
+.hero .ab2{padding-bottom:64px}
+/* squad sheet */
+.sq{display:grid;grid-template-columns:.75fr 1.25fr;gap:44px;align-items:start;margin-top:44px}
+.sq .pol .im{aspect-ratio:1/1.05}
+.sqgrid{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sqgrid button{all:unset;cursor:pointer;border:2px solid #fff;border-radius:99px;padding:8px 16px;font:700 12px var(--f-ui);text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.sqgrid button.on{background:var(--yellow);border-color:var(--yellow);color:var(--dark)}
+.sqgrid button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.sheet .cols{display:grid;grid-template-columns:1fr 110px 110px;gap:12px;font:800 10px var(--f-ui);text-transform:uppercase;color:var(--mut);padding-bottom:8px;border-bottom:2px solid var(--dark)}
+.sheet .r .rl2{font:800 10px var(--f-ui);text-transform:uppercase;color:var(--mut);min-width:96px;text-align:right}
+.sheet .r .cap{background:var(--yellow);color:var(--dark);font:800 9px var(--f-ui);text-transform:uppercase;padding:2px 7px;border-radius:99px}
+.sheet .r b{font-weight:600;font-size:15px}
+.sheet .foot2{display:flex;justify-content:space-between;gap:16px;font:400 17px var(--f-hand);color:var(--mut);margin-top:16px;flex-wrap:wrap}
+.sheet .foot2 a{color:var(--pink);border-bottom:2px solid var(--pink)}
+/* fixtures */
+.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.fx .st b{display:block;font:800 11px var(--f-ui);text-transform:uppercase;color:var(--pink)}
+.fx .st span{font:400 17px var(--f-hand);color:var(--mut)}
+.fx .hl{font-size:19px}
+.watch{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;margin-top:44px}
+.watch .pol .im{aspect-ratio:16/9}
+.watch .play2{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--yellow);z-index:2;display:grid;place-items:center}
+.watch .play2::after{content:"";border-left:16px solid var(--dark);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.watch h3{font:900 clamp(30px,3.6vw,52px)/.98 var(--f-ui);text-transform:uppercase;margin:8px 0 12px}
+.watch p{color:#DCE6FA;font-size:14px;margin-bottom:18px}
+.watch .mono2{font:400 17px var(--f-hand);color:var(--yellow)}
+/* premier league (pink) */
+.pl2{background:var(--pink);color:var(--dark);padding:88px 0}
+.pl2 .kick{color:var(--yellow);text-shadow:0 1px 0 rgba(16,26,48,.35)}
+.pl2 .grid2{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.pl2 h2{font:900 clamp(38px,5vw,72px)/.95 var(--f-ui);text-transform:uppercase;color:#fff}
+.pl2 p{color:#fff;max-width:460px;margin-top:20px;font-size:15px}
+.pl2 .notify{display:flex;max-width:440px;margin-top:26px;background:#fff;border:2px solid var(--dark)}
+.pl2 .notify input{flex:1;border:0;outline:0;padding:0 16px;height:52px;font:14px var(--f-ui);color:var(--dark);background:none}
+.pl2 .notify .b{height:52px;background:var(--yellow);border:0;box-shadow:none}
+.pl2 .notify .b:hover{transform:none;box-shadow:none;filter:brightness(.95)}
+.pl2 .hand{font:400 20px var(--f-hand);color:var(--yellow);margin-top:16px;display:block}
+.pl2 .stamp2{display:inline-block;border:3px solid var(--dark);color:var(--dark);padding:3px 12px;font:900 11px var(--f-ui);text-transform:uppercase;transform:rotate(-3deg);background:var(--yellow);margin-bottom:18px}
+.pl2 .sheet{max-width:none;box-shadow:8px 8px 0 rgba(16,26,48,.5)}
+.pl2 .sheet h5{color:var(--pink)}
+.achips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.achips span{border:2px solid var(--yellow);color:var(--dark);background:rgba(255,255,255,.35);padding:5px 13px;border-radius:99px;font:700 12px var(--f-ui)}
+/* training */
+.tr2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.tr2 .pol .im{aspect-ratio:4/3.4}
+.tr2 h2{font:900 clamp(30px,3.8vw,54px)/.98 var(--f-ui);text-transform:uppercase}
+.tr2 p{color:#DCE6FA;font-size:15px;margin:18px 0 24px}
+.dir2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
+.dir2 div{border-top:3px solid var(--yellow);padding-top:10px}
+.dir2 span{font:800 10px var(--f-ui);text-transform:uppercase;color:#DCE6FA}
+.dir2 b{display:block;font:700 20px var(--f-ui);margin-top:4px}
+.ptags2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.ptags2 span{border:2px solid rgba(255,255,255,.7);border-radius:99px;padding:5px 13px;font:700 11px var(--f-ui);text-transform:uppercase}
+/* roles */
+.roles2{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role2{border:2px solid #fff;padding:24px 22px 26px;display:flex;flex-direction:column;gap:12px;min-height:250px;background:rgba(14,42,102,.35);transition:transform .2s,background .2s}
+.role2:hover{transform:translateY(-4px);background:rgba(14,42,102,.7)}
+.role2 h3{font:900 24px/1 var(--f-ui);text-transform:uppercase}
+.role2 p{font-size:13px;color:#DCE6FA}
+.role2 .hl{margin-top:auto;font-size:19px;color:var(--yellow)}
+/* questions + form */
+.qa2{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.qa2 h2{font:900 clamp(30px,3.8vw,52px)/.98 var(--f-ui);text-transform:uppercase;margin-bottom:26px}
+.reg{background:var(--cream);color:var(--dark);padding:34px 32px;box-shadow:0 18px 32px -10px rgba(5,20,60,.6);position:relative}
+.reg::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.reg h3{font:900 28px/1 var(--f-ui);text-transform:uppercase}
+.reg .sub{font-size:13px;color:var(--mut);margin:10px 0 20px}
+.roles-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.roles-pick button{all:unset;cursor:pointer;border:2px solid var(--dark);border-radius:99px;padding:7px 16px;font:700 12px var(--f-ui);text-transform:uppercase;background:#fff}
+.roles-pick button.on{background:var(--yellow)}
+.roles-pick button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.field{margin-bottom:14px}
+.field label{display:block;font:800 10px var(--f-ui);text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:2px solid var(--dark);background:#fff;padding:12px 13px;font:14px var(--f-ui);color:var(--dark);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mut);margin:16px 0 20px}
+.consent input{margin-top:2px;width:15px;height:15px;flex:none}
+.reg .b{width:100%;justify-content:space-between;background:var(--dark);color:#fff}
+.thanks2{display:none;background:var(--dark);color:#fff;padding:34px 32px}
+.thanks2 h3{font:900 26px/1 var(--f-ui);text-transform:uppercase;margin-bottom:10px;color:var(--yellow)}
+.thanks2 p{color:#DCE6FA;font-size:14px}
+@media(max-width:1000px){.sq,.watch,.pl2 .grid2,.tr2,.qa2{grid-template-columns:1fr}.roles2{grid-template-columns:1fr 1fr}.fx-grid{grid-template-columns:1fr}.sqgrid{justify-content:flex-start}}
+@media(max-width:600px){.roles2,.dir2,.two{grid-template-columns:1fr}.sheet .cols,.sheet .r .rl2{display:none}}
+</style></head><body class="v2 t2"><div id="loader" aria-hidden="true"><svg viewBox="0 0 520 250"><path class="g" pathLength="1" stroke="#fff" d="M0 240H520"/><path pathLength="1" stroke="#fff" d="M68.75 240A170 170 0 0 1 238.75 70H281.25A170 170 0 0 1 451.25 240"/><path class="a" pathLength="1" stroke="#FF6B1A" d="M10.65 240A228.1 228.1 0 0 1 238.75 11.9H281.25A228.1 228.1 0 0 1 509.35 240"/></svg><div id="pct">000<em>%</em></div><p class="ll">Loading the pitch</p><p class="mr">हॉकीमहाराष्ट्र</p></div><div id="wipe" aria-hidden="true"><span>Hockey<br>Maharashtra</span></div><div class="tick"><div class="t caps"><span>Elections 2026–30 — notification, rules &amp; forms are out</span><i></i><span>Homecoming for Asian Games gold medallists · 9 Oct 2026</span><i></i><span>Hockey Maharashtra to host a National Championship</span><i></i><span>Elections 2026–30 — notification, rules &amp; forms are out</span><i></i><span>Homecoming for Asian Games gold medallists · 9 Oct 2026</span><i></i><span>Hockey Maharashtra to host a National Championship</span><i></i></div></div>
+<header class="nav"><div class="row"><a class="logo" href="/v2/"><span class="mk">HM</span><span><b>Hockey Maharashtra</b><small>हॉकी महाराष्ट्र</small></span></a><nav class="links" aria-label="Primary"><a class="l" href="about.html">About</a><a class="l" href="teams.html" aria-current=page>Teams &amp; Competitions</a><a class="l" href="media.html">Media &amp; Notices</a><a class="l" href="#">Contact</a><span class="lang caps"><b>EN</b> मराठी</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" width="16"><circle cx=11 cy=11 r=6 /><path d=m20,20-4-4 /></svg><a class="b b-y" href="#">Register<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 17 17 7M8 7h9v9"/></svg></a></nav><button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d=M4,7h16M4,12h16M4,17h16 /></svg></button></div></header>
+<main class="frame t2">
+<section class="ab2 ctr" style="padding-bottom:40px"><i class="c1"></i><i class="c2"></i><div class="dots" aria-hidden="true" style="position:absolute;left:8%;top:60px;width:340px;height:240px;opacity:.7"></div>
+<div class="w" style="position:relative"><div class="mr">सखळ आणि मनस्पूर्ण</div><h1 class="h1">Play for<br>Maharashtra.</h1><p>State squads, championships, the Premier League and the Olympic Development Programme — everything you need to get on the pitch, or follow the people who already are.</p>
+<nav class="hnav" aria-label="On this page" style="justify-content:center"><a href="#squads">Squads</a><a href="#fixtures">Fixtures</a><a href="#premier">Premier league</a><a href="#training">Training centre</a><a class="y" href="#getstarted">Get started</a></nav></div></section>
+
+<section class="sec" id="squads" style="padding-top:40px"><div class="w"><div class="sh" style="margin-bottom:0"><div><div class="kick hand">state squads</div><h2 class="h2">Four squads. One shirt.</h2><p style="margin-top:8px;font-size:14px;color:#DCE6FA">Pick a squad to open its team sheet.</p></div>
+<div class="sqgrid" role="tablist" aria-label="Squads"><button role="tab" data-squad="senior-men" aria-selected="false">Senior men</button><button role="tab" class="on" data-squad="senior-women" aria-selected="true">Senior women</button><button role="tab" data-squad="junior-men" aria-selected="false">Junior men</button><button role="tab" data-squad="junior-women" aria-selected="false">Junior women</button></div></div>
+<div class="sq"><figure class="pol" style="--r:-2deg"><div class="im"></div><p data-f="photo">photo: senior women squad</p></figure>
+<div class="sheet" id="sheet"><span class="caps" style="font-size:10px;color:var(--mut)">Team sheet</span><h2 data-f="name">Senior Women</h2><span class="stamp" data-f="stamp">Squad · season 26</span>
+<p class="sub" style="max-width:70%">Captain <b data-f="captain">Aishwarya Rajesh Chavan</b> · <span data-f="comp">Hockey India Senior Women National Championship</span></p>
+<div class="cols"><span>Player</span><span style="text-align:right">Position</span><span style="text-align:right">District</span></div>
+<div id="roster"></div>
+<div class="foot2"><span>names in grey are placeholders</span><a href="#">download squad list →</a></div></div></div>
+</div></section>
+
+<div class="line"><span class="a">23 M</span><span class="b">23 M</span></div>
+
+<section class="sec" id="fixtures"><div class="w"><div class="sh"><div><div class="kick hand">national + state —</div><h2 class="h2" style="font-size:clamp(30px,4vw,54px)">The season’s fixtures</h2><p style="margin-top:8px;font-size:14px;color:#DCE6FA">National championships Maharashtra plays in, and the state events we run.</p></div>
+<div class="sqgrid" role="tablist" aria-label="Filter fixtures"><button role="tab" class="on" data-ev="all" aria-selected="true">All</button><button role="tab" data-ev="national" aria-selected="false">National</button><button role="tab" data-ev="state" aria-selected="false">State</button></div></div>
+<div class="fx-grid" id="evGrid">
+<article class="ticket fx" data-cat="national"><div><span class="caps" style="color:var(--mut)">National</span><h3>Hockey India Senior Men National Championship</h3><p style="font-size:13px;color:var(--mut);margin-bottom:8px">Dates and venue to be announced.</p><a class="hl" href="#">remind me →</a></div><div class="st"><b>Next event</b><span>Hockey India</span></div></article>
+<article class="ticket fx" data-cat="national"><div><span class="caps" style="color:var(--mut)">National</span><h3>Hockey India Senior Women National Championship</h3><p style="font-size:13px;color:var(--mut);margin-bottom:8px">Dates and venue to be announced.</p><a class="hl" href="#">remind me →</a></div><div class="st"><b>Upcoming</b><span>Hockey India</span></div></article>
+<article class="ticket fx" data-cat="state"><div><span class="caps" style="color:var(--mut)">State</span><h3>State Championships — inter-district</h3><p style="font-size:13px;color:var(--mut);margin-bottom:8px">Dates and venue to be announced.</p><a class="hl" href="#">remind me →</a></div><div class="st"><b>Upcoming</b><span>Hockey Maharashtra</span></div></article>
+<article class="ticket fx" data-cat="state"><div><span class="caps" style="color:var(--mut)">Grassroots</span><h3>Sansad Krida Mahotsav — Hockey</h3><p style="font-size:13px;color:var(--mut);margin-bottom:8px">9–15 Nov 2025 · every constituency.</p><a class="hl" href="#">read the recap →</a></div><div class="st"><b>Players</b><span>Open entry</span></div></article>
+<article class="ticket fx" data-cat="national"><div><span class="caps" style="color:var(--mut)">Past</span><h3>14th Senior Women National Championship</h3><p style="font-size:13px;color:var(--mut);margin-bottom:8px">Pune · hosted by Hockey Maharashtra.</p><a class="hl" href="#">watch highlights →</a></div><div class="st"><b>Played</b><span>Pune</span></div></article>
+<article class="ticket fx" data-cat="national"><div><span class="caps" style="color:var(--mut)">Past</span><h3>11th Senior Men National Championship</h3><p style="font-size:13px;color:var(--mut);margin-bottom:8px">Pimpri-Chinchwad · 2021.</p><a class="hl" href="#">watch highlights →</a></div><div class="st"><b>Played</b><span>Pimpri</span></div></article>
+</div>
+<div class="watch"><figure class="pol" style="--r:-1.5deg"><div class="im"><i class="play2"></i></div><p>photo: Odisha v Maharashtra</p></figure>
+<div><span class="mono2">watch this one →</span><h3>Odisha v Maharashtra</h3><p>Senior Women National Championship highlights — every national championship we’ve hosted, on our YouTube channel.</p><a class="b b-y" href="#">YouTube channel<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 17 17 7M8 7h9v9"/></svg></a><div style="margin-top:14px;font-size:13px;color:#DCE6FA">highlights · Odisha v Maharashtra</div></div></div>
+</div></section>
+
+<div class="line"><span class="a">Halfway</span><i></i><span class="b">45.7 M</span></div>
+
+<section class="pl2" id="premier"><div class="w"><div class="grid2"><div><span class="stamp2">Season one</span><div class="kick hand" style="color:var(--yellow)">Premier League</div><h2>Hockey Maharashtra Premier League</h2><p>A state league built to give more players more high-level matches — governed by Hockey Maharashtra, with Olympians on its advisory board.</p>
+<form class="notify" onsubmit="return false"><input type="email" placeholder="your email address" aria-label="your email address"><button class="b" type="submit">Tell me first</button></form>
+<span class="hand">player fees, teams and player registration — announced here first.</span></div>
+<div class="sheet"><span class="caps" style="font-size:10px;color:var(--mut)">Governing committee</span><h2 style="font-size:26px">Who runs the league</h2><p class="sub">Advisory board seated with Olympians.</p>
+<div class="r"><span class="n">1</span><b>Krishna Prakash, IPS</b><span class="ld"></span><span class="rl">President</span></div>
+<div class="r"><span class="n">2</span><b>Manoj Anand</b><span class="ld"></span><span class="rl">General secretary</span></div>
+<div class="r"><span class="n">3</span><b>Manjir Bhore</b><span class="ld"></span><span class="rl">Joint secretary</span></div>
+<div class="r"><span class="n">4</span><b>Dhananjay Mahadik</b><span class="ld"></span><span class="rl">Hockey legends</span></div>
+<div class="r"><span class="n">5</span><b>Manisha Akare</b><span class="ld"></span><span class="rl">Hockey legends</span></div>
+<div class="r"><span class="n">6</span><b>Adrian D’Souza</b><span class="ld"></span><span class="rl">Advisory board</span></div>
+<div class="r"><span class="n">7</span><b>Gurmeet Singh</b><span class="ld"></span><span class="rl">Advisory board</span></div>
+<div class="r"><span class="n">8</span><b>Ajit Lakra</b><span class="ld"></span><span class="rl">State administration</span></div>
+<div class="r"><span class="n">9</span><b>Vikram Pillay</b><span class="ld"></span><span class="rl">State administration</span></div>
+<h5>Advisory board</h5><div class="achips"><span>M M Somaya</span><span>Joaquim Carvalho</span><span>Mervyn Fernandis</span><span>Renjit Singh</span><span>Nikhil Singh</span><span>Devinder Walmiki</span><span>Dhairya Sheel Narke</span><span>Yuvraj Walmiki</span><span>Sagar Singh Thakur</span><span>Nilesh Tikhe</span><span>Aniket Salvi</span><span>Akash Chikte</span><span>Vikas Pillay</span><span>Saurabh Waghmare</span><span>Prabhankar Naik</span></div></div></div></div></section>
+
+<div class="line"><span class="a">23 M</span><span class="b">23 M</span></div>
+
+<section class="sec" id="training"><div class="w"><div class="kick hand">under the floodlights</div><div class="tr2"><figure class="pol" style="--r:-1.5deg"><div class="im"></div><p>photo: training ground · placeholder</p></figure>
+<div><h2>Pimpri Chinchwad International Hockey Training Centre</h2><p>Our home and high-performance base inside the Major Dhyanchand Polygrass Stadium in Nehru Nagar — where state probables train under Olympic Development coaches.</p>
+<div class="dir2"><div><span>Technical director</span><b>Vikram Pillay</b></div><div><span>High-performance director</span><b>Clarence Lobo</b></div></div>
+<div class="ptags2"><span>Age groups</span><span>Elite coaching</span><span>State squads</span><span>National circuit</span><span>Olympic development</span></div>
+<div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><a class="b b-y" href="#">Apply for trials<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="hl y" href="#">find the stadium →</a></div></div></div></div></section>
+
+<section class="sec" id="getstarted"><div class="w"><div class="kick hand">game sheet —</div><div class="sh"><h2 class="h2">Find your position.</h2></div>
+<div class="roles2"><article class="role2"><h3>Player</h3><p>Register your interest, then we’ll connect you with your district unit. Selection runs through state squads.</p><a class="hl y" href="#">signup today →</a></article>
+<article class="role2"><h3>Coach</h3><p>Coaching courses and the state coaching pathway — start with your district unit.</p><a class="hl y" href="#">coaching pathway →</a></article>
+<article class="role2"><h3>Umpire &amp; official</h3><p>Officiating courses and accreditation, for technical officials and umpires.</p><a class="hl y" href="#">officials &amp; technical →</a></article>
+<article class="role2"><h3>District unit</h3><p>Affiliated associations and organising competitions at district level.</p><a class="hl y" href="#">for district units →</a></article></div></div></section>
+
+<section class="sec"><div class="w qa2"><div><div class="kick hand">questions, answered</div><h2>Questions, answered</h2>
+<div class="cmc"><div class="it"><button data-acc aria-expanded="true"><span>How do I start as a player?</span><i>01</i><span class="pm">×</span></button><div class="pn"><p>Register your interest, then we’ll connect you with your district unit. District units run selection for state squads.</p></div></div>
+<div class="it"><button data-acc aria-expanded="false"><span>Do you run programmes for beginners?</span><i>02</i><span class="pm">+</span></button><div class="pn" hidden><p>Yes — school and grassroots programmes like the Sansad Krida Mahotsav run through the season, alongside district units.</p></div></div>
+<div class="it"><button data-acc aria-expanded="false"><span>How does Hockey Maharashtra support players?</span><i>03</i><span class="pm">+</span></button><div class="pn" hidden><p>Camps, coaching, competition entries and the Olympic Development Programme at the Pimpri Chinchwad training centre.</p></div></div>
+<div class="it"><button data-acc aria-expanded="false"><span>Who do I contact about selection or eligibility?</span><i>04</i><span class="pm">+</span></button><div class="pn" hidden><p>Your district unit in the first instance, or the selection committee via hockeymaharashtra@hockeyindia.org.</p></div></div></div></div>
+<div><div class="reg" id="regForm"><h3>Register your interest</h3><p class="sub">Takes about a minute. Your district unit gets in touch.</p>
+<div class="roles-pick" id="rolePick"><button class="on" type="button">Player</button><button type="button">Parent</button><button type="button">Coach</button><button type="button">Official</button></div>
+<form onsubmit="return false" id="theForm"><div class="field"><label for="rn">Full name</label><input id="rn" required placeholder="e.g. Aarav Patil"></div>
+<div class="two"><div class="field"><label for="re">Email</label><input id="re" type="email" required placeholder="you@example.com"></div><div class="field"><label for="rd">District</label><select id="rd" required><option value="">Choose</option><option>Pune</option><option>Mumbai City</option><option>Mumbai Suburban</option><option>Thane</option><option>Nagpur</option><option>Nashik</option><option>Aurangabad</option><option>Kolhapur</option><option>Solapur</option><option>Other</option></select></div></div>
+<div class="field"><label for="rp">Phone (optional)</label><input id="rp" type="tel" placeholder="+91"></div>
+<div class="field"><label for="rm">Where should we reach you?</label><textarea id="rm" rows="3" placeholder="A line about what you’re looking for"></textarea></div>
+<label class="consent"><input type="checkbox" required> I agree to be contacted by Hockey Maharashtra and my affiliated district unit about selection, camps and programmes.</label>
+<button class="b" type="submit">Submit registration<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 17 17 7M8 7h9v9"/></svg></button></form></div>
+<div class="thanks2" id="thanks"><h3>You’re on the list.</h3><p>Your district unit will be in touch about selection, camps and programmes. Anything urgent — hockeymaharashtra@hockeyindia.org.</p></div></div>
+</div></section>
+</main>
+<footer class="ft"><div class="w"><div class="big"><div class="mr">खेळ महाराष्ट्राचा</div><p class="q">Maharashtra’s game — played in every district, from Sindhudurg to Gadchiroli.</p></div>
+<div class="cols"><div><h4>Hockey Maharashtra</h4><p>The recognised body to manage, control and administer hockey in Maharashtra. Permanent member unit of Hockey India; affiliated to the Maharashtra Olympic Association.</p></div>
+<div><h4>Offices</h4><h4 class="s" style="font-size:10px">Work office</h4><p>Major Dhyanchand Polygrass Hockey Stadium, Nehru Nagar, Pimpri-Chinchwad 411018</p><h4 class="s" style="font-size:10px">Correspondence</h4><p>Isher Society, Aundh Road, Pune 411020</p><h4 class="s" style="font-size:10px">Registered</h4><p>Chirayu, Brahmin Ali, Near Ram Mandir, Alibag, Raigad</p></div>
+<div><h4>On the site</h4><a href="/v2/">Home</a><a href="about.html">About</a><a href="teams.html">Teams &amp; competitions</a><a href="media.html">Media &amp; notices</a><a href="/app/">Get the app</a><a href="#">Elections 2026–30</a><a href="#">Bye-laws &amp; rules</a></div>
+<div id="contact"><h4>Talk to us</h4><p>hockeymaharashtra@hockeyindia.org<br>+91 98228 36161</p><div class="soc"><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg></a><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M14 8h2V4h-2.5C11 4 10 5.5 10 7.5V10H8v3h2v7h3v-7h2.5l.5-3h-3V8z"/></svg></a><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></a><a href="#" aria-label="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M4 4l16 16M20 4 4 20"/></svg></a></div></div></div>
+<div class="bot"><span>© 2026 Hockey Maharashtra · Privacy · Terms</span><span>Photos and logo are placeholders until supplied</span></div></div></footer>
+<script src="../assets/anim.js" defer></script><script src="../assets/app.js"></script>
+<script>
+(()=>{const S={
+"senior-men":{name:"Senior Men",captain:"To be announced",comp:"Hockey India Senior Men National Championship",stamp:"Squad · season 26",photo:"photo: senior men squad"},
+"senior-women":{name:"Senior Women",captain:"Aishwarya Rajesh Chavan",comp:"Hockey India Senior Women National Championship",stamp:"Squad · season 26",photo:"photo: senior women squad",rows:[["Aishwarya Rajesh Chavan","Captain","Maharashtra","C"],["Ankita Ashok Sapat","","Maharashtra"]]},
+"junior-men":{name:"Junior Men",captain:"To be announced",comp:"Hockey India Junior Men National Championship",stamp:"Squad · season 26",photo:"photo: junior men squad"},
+"junior-women":{name:"Junior Women",captain:"To be announced",comp:"Hockey India Junior Women National Championship",stamp:"Squad · season 26",photo:"photo: junior women squad"}};
+const sheet=document.getElementById('sheet'),roster=document.getElementById('roster');
+function draw(k){const d=S[k];sheet.querySelector('[data-f=name]').textContent=d.name;sheet.querySelector('[data-f=captain]').textContent=d.captain;sheet.querySelector('[data-f=comp]').textContent=d.comp;sheet.querySelector('[data-f=stamp]').textContent=d.stamp;document.querySelector('[data-f=photo]').textContent=d.photo;
+const rows=(d.rows||[]).concat(Array.from({length:8-(d.rows?d.rows.length:0)},()=>["Player name","",""]));
+roster.innerHTML=rows.map((r,i)=>'<div class="r" style="--d:'+(i*40)+'ms"><span class="n">'+(i+1)+'</span><b style="'+(r[0]==="Player name"?"color:#9A937F;font-weight:400":"")+'">'+r[0]+'</b>'+(r[3]?'<span class="cap">'+r[3]+'</span>':'')+'<span class="ld"></span><span class="rl2">'+(r[1]||"position")+'</span><span class="rl2">'+(r[2]||"district")+'</span></div>').join('');}
+document.querySelectorAll('[data-squad]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-squad]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});draw(b.dataset.squad)}));
+draw("senior-women");
+document.querySelectorAll('[data-ev]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ev]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});const v=b.dataset.ev;document.querySelectorAll('#evGrid [data-cat]').forEach(c=>c.classList.toggle('hide',v!=='all'&&c.dataset.cat!==v))}));
+document.querySelectorAll('#rolePick button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#rolePick button').forEach(x=>x.classList.toggle('on',x===b))}));
+document.getElementById('theForm').addEventListener('submit',()=>{document.getElementById('regForm').style.display='none';document.getElementById('thanks').style.display='block'});
+})();
+</script>
+</body></html>
