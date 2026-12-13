@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------
+# Only the live v1 site (and its assets) belongs in this repo.
+# Everything else stays on disk, but is ignored by git.
+# ---------------------------------------------------------------
+
+/*
+!/.gitignore
+!/index.html
+!/README.md
+!/v1/
+!/assets/
+
+# Build scripts, archives and scratch files (anywhere in the tree)
+*.py
+*.pyc
+__pycache__/
+*.zip
+*.rar
+*.7z
+*.bak
+*.orig
+*.tmp
+probe*.html
+diag.html
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
