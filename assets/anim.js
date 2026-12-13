@@ -1,5 +1,5 @@
 /* ============================================================
-   anim.js — animation runtime ported from the prototype:
+   anim.js - animation runtime ported from the prototype:
    boot loader (% counter + wipe), hero stagger, scroll reveals,
    count-ups, nav shadow, mobile menu, navigation wipe.
    Requires the inline head snippet on each page:
@@ -57,7 +57,7 @@ if(burger){
   const CLOSE='<button class="mclose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   if(v1){
     /* Tennis Cricket Association menu: TC branding, search, numbered links,
-       English/मराठी toggle, Register CTA (per redesign — Mobile menu spec) */
+       English/मराठी toggle, Register CTA (per redesign - Mobile menu spec) */
     const items=[{t:'Home',h:'/v1/'},...links.map(a=>({t:a.textContent.trim(),h:a.getAttribute('href')||'#'}))];
     const ARROW='<svg class="marw" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     const EXT='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';

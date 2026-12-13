@@ -1,4 +1,4 @@
-/* v2 — Tactics board system */
+/* v2 - Tactics board system */
 :root{--blue:#1E50B5;--panel:#0E2A66;--yellow:#FFE14D;--pink:#E0457F;--cream:#FBF8F1;--clip:#EFE9DC;--dark:#101A30;--ink:#101A30;--mut:#4A5368;
 --f-ui:"Archivo",system-ui,sans-serif;--f-hand:"Kalam","Caveat",cursive;--f-serif:"Fraunces",Georgia,serif;--f-mr:"Hind","Tiro Devanagari Marathi",sans-serif;--m:80px}
 @media(max-width:900px){:root{--m:24px}}
