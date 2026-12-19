@@ -559,6 +559,26 @@
       .vid h3 {
         font-size: 18px
       }
+
+      /* 390px overflow fixes */
+      .hero.ab p.lead {
+        max-width: 100% !important
+      }
+
+      .l {
+        overflow-wrap: anywhere
+      }
+
+      .sh,
+      .dsh {
+        flex-wrap: wrap
+      }
+
+      .sh>*,
+      .dsh>*,
+      .story>* {
+        min-width: 0
+      }
     }
   </style>
 </head>
@@ -638,7 +658,8 @@
     </section>
     <nav class="subtabs" aria-label="On this page">
       <div class="wrap"><a href="#story" class=on>Our story</a><a href="#mission">Mission &amp; vision</a><a
-          href="#board">Executive board</a><a href="#committees">Committees</a><a href="#districts">District units</a><a
+          href="#founder">Founder</a><!-- <a href="#board">Executive board</a><a href="#committees">Committees</a> --><a
+          href="#districts">District units</a><a
           href="#governance">Governance</a></div>
     </nav>
     <section class="sec bg-chalk" id="story">
@@ -698,6 +719,48 @@
         </div>
       </div>
     </section>
+    <section class="sec" id="founder">
+      <div class="wrap">
+        <div class="eyebrow mono">02 - Founder</div>
+        <div class="sh">
+          <h2 class="l">MRS. PRAMILA SHARMA</h2><span class="tag tag-o">Founder – INDIAN TENNIS CRICKET FEDERATION (ITCF)</span>
+        </div>
+        <div class="story">
+          <h3 class="s" style="font-size:36px">A LEGACY OF SPORTS. A VISION FOR THE FUTURE.</h3>
+          <div>
+            <p class="lead2">Mrs. Pramila Sharma comes from a family deeply rooted in sports and athletic excellence. She is the daughter of Mr. Vishwanath Ramachander Pathak, an accomplished Indian marathon runner who has represented India in international competitions and participated in thousands of sporting events.</p>
+            <p style="margin-top:20px;color:var(--ink-60)">During his professional service with ONGC (Oil and Natural Gas Corporation), Mr. Pathak also represented ONGC in various Petroleum Sports events, earning more than 100 medals through his sporting achievements.</p>
+            <p style="margin-top:20px;color:var(--ink-60)">He is currently associated with the Masters Athletic Federation of India (MAFI), serving as its Senior Joint Secretary, continuing his contribution to the sporting community.</p>
+          </div>
+        </div>
+        <div class="story" style="margin-top:64px">
+          <h3 class="s" style="font-size:36px">A VISION INSPIRED BY SPORTING LEGACY</h3>
+          <div>
+            <p class="lead2">Inspired by her father's dedication, discipline and achievements, Mrs. Pramila Sharma is passionate about promoting sports, encouraging young talent and creating equal opportunities for boys and girls.</p>
+            <p style="margin-top:20px;color:var(--ink-60)">As the Founder of the Indian Tennis Cricket Federation (ITCF), her mission is to build a strong sporting platform for talented athletes, encourage women's participation, strengthen grassroots sports development and take Indian Tennis Cricket to national and international recognition.</p>
+            <p style="margin-top:20px;color:var(--ink-60)">She believes that sports are much more than competition. They are a powerful way to unite people, build confidence, develop discipline and inspire future generations.</p>
+          </div>
+        </div>
+        <div class="story" style="margin-top:64px">
+          <h3 class="s" style="font-size:36px">HER VISION – HER MISSION</h3>
+          <div>
+            <ul style="margin:0;padding-left:20px;color:var(--ink-60)">
+              <li style="margin:10px 0">Equal sporting opportunities for boys and girls.</li>
+              <li style="margin:10px 0">Encouraging and nurturing young sporting talent.</li>
+              <li style="margin:10px 0">Promoting Tennis Cricket throughout India.</li>
+              <li style="margin:10px 0">Creating national and international opportunities for players.</li>
+              <li style="margin:10px 0">Supporting women's participation in sports.</li>
+              <li style="margin:10px 0">Building a united global Tennis Cricket community.</li>
+            </ul>
+            <p style="margin-top:28px"><b style="color:var(--ink)">ONE GAME – ONE FAMILY – ONE WORLD!</b></p>
+            <p style="margin-top:16px;color:var(--ink-60)">Her inspiration comes from a sporting legacy. Her mission is to create opportunities. Her vision is to take Indian Tennis Cricket to the world.</p>
+            <p style="margin-top:16px;color:var(--ink-60)">Together, let us create a brighter future for Indian Tennis Cricket.</p>
+            <p style="margin-top:28px"><b style="color:var(--ink)">MRS. PRAMILA SHARMA</b><br><span class="mono">Founder</span><br><span class="mono">INDIAN TENNIS CRICKET FEDERATION (ITCF)</span><br><a class="link" href="mailto:indiantenniscricketfederation@gmail.com">indiantenniscricketfederation@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- DEAD CODE - Executive board & Committees sections hidden (person cards/avatars removed by requirement); kept commented for reference
     <section class="sec" id="board">
       <div class="wrap">
         <div class="eyebrow mono">02 - Executive board</div>
@@ -823,9 +886,10 @@
         </div>
       </div>
     </section>
+    -->
     <section class="sec bg-night" id="districts">
       <div class="wrap">
-        <div class="eyebrow mono">04 - District units</div>
+        <div class="eyebrow mono">03 - District units</div>
         <div class="dsh">
           <h2 class="l">36 districts. One state.</h2><label class="search"><svg viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16">
@@ -875,7 +939,7 @@
     </section>
     <section class="sec" id="governance">
       <div class="wrap">
-        <div class="eyebrow mono">05 - Governance</div>
+        <div class="eyebrow mono">04 - Governance</div>
         <div class="sh">
           <h2 class="l">Rules, reports and accountability.</h2><a class="btn btn-outline"
             href="media.html#notices">Notices &amp; championships<svg viewBox="0 0 24 24" fill="none"
@@ -976,7 +1040,7 @@
         </nav>
         <div>
           <div class="mono h">Talk to us</div>
-          <p>✉ Email to be added</p>
+          <p>✉ <a href="mailto:indiantenniscricketfederation@gmail.com">indiantenniscricketfederation@gmail.com</a></p>
           <p style="margin-top:12px">☎ Phone to be added</p>
           <div class="soc"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
