@@ -61,7 +61,7 @@ if(burger){
     const items=[{t:'Home',h:'/v1/'},...links.map(a=>({t:a.textContent.trim(),h:a.getAttribute('href')||'#'}))];
     const ARROW='<svg class="marw" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     const EXT='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-    m.innerHTML='<div class="mtop"><span class="mlogo"><span class="mtcm">TC</span><span class="mbrand"><b>Indian Tennis Cricket Federation</b><small>टेनिस क्रिकेट असोसिएशन</small></span></span>'+CLOSE+'</div>'+
+    m.innerHTML='<div class="mtop"><span class="mlogo"><span class="mtcm">TC</span><span class="mbrand"><b>Indian Tennis Cricket Federation</b><small>भारतीय टेनिस क्रिकेट फेडरेशन</small></span></span>'+CLOSE+'</div>'+
       '<form class="msearch" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Search the site" aria-label="Search the site"></form>'+
       '<nav aria-label="Menu">'+items.map((it,i)=>'<a href="'+it.h+'" style="--d:'+(80+i*70)+'ms"><i class="mnum">'+String(i+1).padStart(2,'0')+'</i><span>'+it.t+'</span>'+ARROW+'</a>').join('')+'</nav>'+
       '<div class="mfoot"><div class="mlang" role="group" aria-label="Language"><button type="button" class="on">English</button><button type="button">मराठी</button></div>'+
